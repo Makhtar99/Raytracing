@@ -13,6 +13,7 @@ class Vector {
 
     double dot(const Vector& other) const;
     double length() const;
+    Vector cross(const Vector& other) const;
     Vector normalised() const;
 
   private:

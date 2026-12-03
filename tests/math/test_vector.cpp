@@ -49,3 +49,9 @@ TEST_CASE("normalised keeps the direction", "[vector]") {
 TEST_CASE("normalised gives length 1", "[vector]") {
     REQUIRE_THAT(Vector(3, 4, 12).normalised().length(), WithinAbs(1, tolerance));
 }
+
+TEST_CASE("cross gives a vector at right angles to both", "[vector]") {
+    requireVectorsEqual(Vector(1, 0, 0).cross(Vector(0, 1, 0)), Vector(0, 0, 1));
+    requireVectorsEqual(Vector(0, 1, 0).cross(Vector(1, 0, 0)), Vector(0, 0, -1));
+    requireVectorsEqual(Vector(2, 3, 4).cross(Vector(5, 6, 7)), Vector(-3, 6, -3));
+}
